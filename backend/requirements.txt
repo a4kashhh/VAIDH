@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+websockets
+cryptography
+python-docx
+pypdf
+python-multipart
+pydantic
+pytest
+httpx
