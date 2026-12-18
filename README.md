@@ -150,6 +150,6 @@ The end-to-end test suite in `backend/tests/test_end_to_end.py` verifies:
 
 ## Copyright & License
 
-Copyright © 2026 **VAIDH**. All rights reserved.
+Copyright © 2026 **Akash Kumar Pandey** (**VAIDH**). All rights reserved.
 
 Released under the **MIT License**. See [`LICENSE`](LICENSE) for full terms.
