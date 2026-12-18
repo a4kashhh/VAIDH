@@ -70,6 +70,7 @@ app = FastAPI(title="Vaidh Legal Workspace API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
+    allow_origin_regex=r"https://.*\.(vercel\.app|onrender\.com|up\.railway\.app)",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -79,6 +80,14 @@ app.add_middleware(
 @app.on_event("startup")
 def on_startup() -> None:
     init_db()
+    conn = get_connection()
+    try:
+        user_count = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+    finally:
+        conn.close()
+    if user_count == 0:
+        from .seed import reset_and_seed
+        reset_and_seed()
 
 
 # ---------------------------------------------------------------------------

@@ -117,6 +117,23 @@ Copy `.env.example` to `backend/.env` or `frontend/.env.local` if you want to en
 
 ---
 
+## Live Deployment (Vercel + Render / Docker)
+
+Because VAIDH uses stateful WebSockets and SQLite WAL persistence, deploy the **Frontend on Vercel** and the **Backend on Render** (or Railway / Fly.io using `Dockerfile`):
+
+1. **Backend (Render Blueprint):**
+   - Connect your GitHub repository to Render (`https://render.com`) using the included [`render.yaml`](render.yaml).
+   - The backend automatically seeds demo firms, users, and encrypted sample documents on first boot when the database is empty.
+   - Note your live backend URL (e.g. `https://vaidh-backend.onrender.com`).
+2. **Frontend (Vercel):**
+   - Import the repository in Vercel (`https://vercel.com/new`) and set **Root Directory** to `frontend`.
+   - Set environment variables:
+     - `NEXT_PUBLIC_API_URL=https://vaidh-backend.onrender.com`
+     - `NEXT_PUBLIC_WS_URL=wss://vaidh-backend.onrender.com`
+   - Deploy—Vercel preview & production domains are pre-authorized in backend CORS settings.
+
+---
+
 ## Demo Accounts
 
 All local demo accounts use the password **`VaidhTest@2026`**:

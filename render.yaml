@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: vaidh-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: VAIDH_AI_MODE
+        value: demo
+      - key: VAIDH_SECRET_KEY
+        generateValue: true
+      - key: VAIDH_CORS_ORIGINS
+        value: http://localhost:3000
